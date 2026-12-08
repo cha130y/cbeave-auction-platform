@@ -1,6 +1,7 @@
 'use client';
 
 import { CBeaveLogo } from '@/components/brand/cbeave-logo';
+import { publicEnv } from '@/config/public-env';
 import { readOauthErrorMessage } from '@/features/auth/auth-messages';
 import { AuthLoadingScreen } from '@/features/auth/components/auth-loading-screen';
 import { AuthenticationStatus } from '@/features/auth/components/auth-status';
@@ -113,9 +114,18 @@ export function AuthScreen({ oauthError }: { oauthError?: string }) {
             <span className='h-px flex-1 bg-border' />
           </div>
 
-          <div className='grid grid-cols-2 gap-3'>
+          <div
+            className={cn(
+              'grid gap-3',
+              publicEnv.NEXT_PUBLIC_FACEBOOK_LOGIN_ENABLED
+                ? 'grid-cols-2'
+                : 'grid-cols-1',
+            )}
+          >
             <SocialButton label='Google' mark='G' provider='google' />
-            <SocialButton label='Facebook' mark='f' provider='facebook' />
+            {publicEnv.NEXT_PUBLIC_FACEBOOK_LOGIN_ENABLED ? (
+              <SocialButton label='Facebook' mark='f' provider='facebook' />
+            ) : null}
           </div>
 
           <p className='mt-6 text-center text-xs text-white/42'>

@@ -13,7 +13,7 @@ Implemented frontend slices:
 - Centralized API requests with normalized NestJS errors
 - Memory-only access-token handling and HttpOnly refresh-session restoration
 - TanStack Query application state and authenticated Socket.IO connectivity
-- Responsive local, Google, and Facebook authentication
+- Responsive local, Google, and Facebook authentication (the Facebook button is hidden unless enabled, see below)
 - Public auction discovery, hot-auction ranking, details, and completed results
 - Authenticated profile editing with validated avatar uploads and immediate shared-header refresh
 - Seller draft creation, owned-auction listing, status filtering, draft resumption, editing, image management, publication, Draft deletion, and validated Scheduled cancellation
@@ -58,6 +58,14 @@ The web port is pinned to 3002 in `package.json` so it never drifts when another
 project already holds 3000. If you change it, update `WEB_APP_URL` in
 `apps/api/.env` to match — the API derives its REST CORS origin, WebSocket CORS
 origin, and social-login redirect target from that one variable.
+
+### Facebook login button
+
+The sign-in screen shows the Facebook button only when
+`NEXT_PUBLIC_FACEBOOK_LOGIN_ENABLED=true` is set in `apps/web/.env.local`. It is
+off by default: the Facebook app stays in Development mode, so only accounts
+with a role on that app can complete the login. The flag hides the button only;
+the API Facebook routes stay available. Rebuild the web app after changing it.
 
 ## Quality checks
 
