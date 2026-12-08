@@ -9,6 +9,7 @@ The format follows Keep a Changelog principles. Product releases use semantic ve
 ### Changed
 
 - Split the 228-line place-bid transaction into named parts and moved the bid acceptance rules and the anti-sniping window into their own tested utilities, and gave the four publicly visible auction statuses one shared definition instead of three copies; no bidding behaviour, route, or payload changed.
+- Hid the Facebook button on the sign-in screen by default behind the new `NEXT_PUBLIC_FACEBOOK_LOGIN_ENABLED` web flag, because the Facebook app stays in Development mode and only accounts with a role on it can sign in; the API Facebook routes are unchanged.
 
 ### Fixed
 
